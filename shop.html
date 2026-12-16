@@ -44,25 +44,49 @@
   <div class="crumbs label"><a href="/projects">← All Projects</a><span>03 / 06</span><span class="blue">Marketplace</span></div>
   <div class="phero-grid"><div><svg class="k sym-big" style="--acc:#F0C054" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0C55 33 67 45 100 50 67 55 55 67 50 100 45 67 33 55 0 50 33 45 45 33 50 0Z"/></svg><h1 class="h-xl">Shop Design</h1></div><p class="body-l">Objects, prints, textiles and ceramics, all made by Kosovo's creative community.</p></div>
 </div></section>
-<section style="padding-bottom:96px"><div class="wrap">
+
+<section class="shop-render"><div class="wrap">
+  <figure class="sr-wide"><img src="/assets/shop/_render-interior.jpg" alt="The Shop Design store in Pristina" loading="lazy">
+    <figcaption class="fig-cap"><span>Shop Design, Pristina</span><span class="muted">Opening 2026</span></figcaption></figure>
+  <div class="sr-pair">
+    <figure><img src="/assets/shop/_render-window.jpg" alt="The storefront at dusk" loading="lazy"></figure>
+    <figure><img src="/assets/shop/_render-table.jpg" alt="Editions 01 on the display table" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="ed"><div class="wrap">
+  <div class="ed-head">
+    <div><p class="label blue">Editions 01</p><h2 class="h-xl">Solids</h2></div>
+    <div>
+      <p class="body-l">Our mark is a rhombus. A rhombus is an octahedron seen head on, so the logo has always been a solid lying flat.</p>
+      <p class="muted">This first edition turns it back into three dimensions and lets it land on things you can actually use. Kosovo's flag carries six stars; the foundation runs six initiatives. Each one is drawn here as its own solid, in its own colour.</p>
+    </div>
+  </div>
+  <ul class="ed-solids">
+    <li><svg class="k " style="--acc:#C0F048" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0C52 40 60 48 100 50 60 52 52 60 50 100 48 60 40 52 0 50 40 48 48 40 50 0Z"/></svg><span class="label">Festival</span><span class="muted">Stellated octahedron</span></li>
+    <li><svg class="k " style="--acc:#C09CFC" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M31.6 6H68.4L94 31.6V68.4L68.4 94H31.6L6 68.4V31.6Z" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/></svg><span class="label">Talk</span><span class="muted">Truncated cube</span></li>
+    <li><svg class="k " style="--acc:#F0C054" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0C55 33 67 45 100 50 67 55 55 67 50 100 45 67 33 55 0 50 33 45 45 33 50 0Z"/></svg><span class="label">Shop</span><span class="muted">Tetrahedron</span></li>
+    <li><svg class="k " style="--acc:#60E4CC" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path fill-rule="nonzero" d="M63.00 13.00A13 13 0 1 0 37.00 13.00A13 13 0 1 0 63.00 13.00ZM89.16 23.84A13 13 0 1 0 63.16 23.84A13 13 0 1 0 89.16 23.84ZM100.00 50.00A13 13 0 1 0 74.00 50.00A13 13 0 1 0 100.00 50.00ZM89.16 76.16A13 13 0 1 0 63.16 76.16A13 13 0 1 0 89.16 76.16ZM63.00 87.00A13 13 0 1 0 37.00 87.00A13 13 0 1 0 63.00 87.00ZM36.84 76.16A13 13 0 1 0 10.84 76.16A13 13 0 1 0 36.84 76.16ZM26.00 50.00A13 13 0 1 0 0.00 50.00A13 13 0 1 0 26.00 50.00ZM36.84 23.84A13 13 0 1 0 10.84 23.84A13 13 0 1 0 36.84 23.84ZM50 15A35 35 0 1 0 50.01 15Z"/></svg><span class="label">Factory</span><span class="muted">Sphere cluster</span></li>
+    <li><svg class="k " style="--acc:#FC789C" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0L100 50 50 100 0 50Z"/></svg><span class="label">Academy</span><span class="muted">Octahedron</span></li>
+    <li><svg class="k " style="--acc:#A8D8FC" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 7L87 28.5V71.5L50 93 13 71.5V28.5Z" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/></svg><span class="label">Urban</span><span class="muted">Cube, corner on</span></li>
+  </ul>
+</div></section>
+
+<section class="shop-sec"><div class="wrap">
   <div class="shop-bar">
     <div class="tabs" id="sellerTabs"></div>
-    <div style="display:flex;gap:14px;align-items:center"><span class="muted" id="count" style="font-size:14px"></span>
+    <div class="shop-bar-r"><span class="muted" id="count"></span>
       <select id="sort" aria-label="Sort by"><option value="featured">Sort: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="az">Name: A – Z</option></select>
       <button class="cart-btn" id="cartOpen">Cart <b id="cartN">0</b></button></div>
   </div>
-  <div class="shop-layout">
-    <aside class="filters">
-      <div class="grp"><h4 class="label muted">Categories</h4><label><input type="checkbox" data-cat="posters"> Posters</label><label><input type="checkbox" data-cat="mugs"> Mugs</label><label><input type="checkbox" data-cat="art"> Art</label><label><input type="checkbox" data-cat="lighting"> Lighting</label><label><input type="checkbox" data-cat="chairs"> Chairs</label><label><input type="checkbox" data-cat="tshirts"> T-Shirts</label><label><input type="checkbox" data-cat="ceramics"> Ceramics</label><label><input type="checkbox" data-cat="books"> Books</label><label><input type="checkbox" data-cat="home"> Home Decor</label><label><input type="checkbox" data-cat="textiles"> Textiles</label></div>
-      <div class="grp"><h4 class="label muted">Price Range</h4><label><input type="checkbox" data-price="0-25"> Under €25</label><label><input type="checkbox" data-price="25-50"> €25 – €50</label><label><input type="checkbox" data-price="50-100"> €50 – €100</label><label><input type="checkbox" data-price="100-250"> €100 – €250</label><label><input type="checkbox" data-price="250-99999"> €250+</label></div>
-      <div class="grp"><button class="label blue" id="clearF">Clear All Filters</button></div>
-    </aside>
-    <div><div class="pgrid" id="pgrid"></div><div class="empty" id="noRes" hidden><svg class="k " style="--acc:#FC789C" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0L100 50 50 100 0 50Z"/></svg>No products match your filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div></div>
-  </div>
-  <div class="split" style="margin-top:110px;padding-top:40px;border-top:1px solid var(--ink)">
+  <div class="cat-row"><label class="pill"><input type="checkbox" data-cat="objects"><span>Objects</span></label><label class="pill"><input type="checkbox" data-cat="prints"><span>Prints</span></label><label class="pill"><input type="checkbox" data-cat="paper"><span>Paper</span></label><label class="pill"><input type="checkbox" data-cat="home"><span>Home</span></label><label class="pill"><input type="checkbox" data-cat="carry"><span>Carry</span></label><label class="pill"><input type="checkbox" data-cat="wear"><span>Wear</span></label><button class="label blue" id="clearF">Clear</button></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="empty" id="noRes" hidden><svg class="k " style="--acc:#FC789C" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0L100 50 50 100 0 50Z"/></svg>Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
+
+  <div class="split ed-foot">
     <h2 class="h-xl">Made in Kosovo, <span class="blue">Designed to Last.</span></h2>
     <div><p class="body-l">Shop Design is our curated marketplace for Kosovo-designed objects: a direct economic channel connecting the country's most talented makers with local and international audiences.</p>
-      <p class="muted" style="margin-top:14px">"By Us" products are made and sold directly by Design Kosova Foundation. "By Brands" items are sold by independent creators through our platform, and we take a small fee to sustain the ecosystem.</p>
+      <p class="muted" style="margin-top:14px">"By Us" is made and sold directly by the foundation. "By Brands" is sold by independent makers through our platform, and we take a small fee to keep the ecosystem running.</p>
       <a class="btn solid" style="margin-top:28px" href="/contact">Apply as a Maker <span aria-hidden="true">→</span></a></div>
   </div>
 </div></section><section class="sec"><div class="wrap"><div class="sec-head"><h2><svg class="k spin mark" style="--acc:#C0F048" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0C52 40 60 48 100 50 60 52 52 60 50 100 48 60 40 52 0 50 40 48 48 40 50 0Z"/></svg>Other Initiatives</h2><a href="/projects">All Projects <span aria-hidden="true">→</span></a></div>

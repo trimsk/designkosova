@@ -276,33 +276,57 @@ P.shop=()=>`
   <div class="crumbs label"><a href="/projects">← All Projects</a><span>03 / 06</span><span class="blue">Marketplace</span></div>
   <div class="phero-grid"><div>${sym("shop","sym-big")}<h1 class="h-xl">Shop Design</h1></div><p class="body-l">${byK("shop").line}</p></div>
 </div></section>
-<section style="padding-bottom:96px"><div class="wrap">
+
+<section class="shop-render"><div class="wrap">
+  <figure class="sr-wide"><img src="/assets/shop/_render-window.jpg" alt="The Shop Design storefront in Prishtina at dusk" loading="lazy">
+    <figcaption class="fig-cap"><span>Shop Design, Prishtina</span><span class="muted">Opening 2026</span></figcaption></figure>
+  <div class="sr-pair">
+    <figure><img src="/assets/shop/_render-interior.jpg" alt="Inside the shop, looking towards the cash desk" loading="lazy"></figure>
+    <figure><img src="/assets/shop/_render-table.jpg" alt="Editions 01 on the display table" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="ed"><div class="wrap">
+  <div class="ed-head">
+    <div><p class="label blue">Editions 01</p><h2 class="h-xl">Solids</h2></div>
+    <div>
+      <p class="body-l">Our mark is a rhombus. A rhombus is an octahedron seen head on, so the logo has always been a solid lying flat.</p>
+      <p class="muted">This first edition turns it back into three dimensions and lets it land on things you can actually use. Kosovo's flag carries six stars; the foundation runs six initiatives. Each one is drawn here as its own solid, in its own colour.</p>
+    </div>
+  </div>
+  <ul class="ed-solids">
+    <li>${sym("festival")}<span class="label">Festival</span><span class="muted">Stellated octahedron</span></li>
+    <li>${sym("talk")}<span class="label">Talk</span><span class="muted">Truncated cube</span></li>
+    <li>${sym("shop")}<span class="label">Shop</span><span class="muted">Tetrahedron</span></li>
+    <li>${sym("factory")}<span class="label">Factory</span><span class="muted">Sphere cluster</span></li>
+    <li>${sym("academy")}<span class="label">Academy</span><span class="muted">Octahedron</span></li>
+    <li>${sym("urban")}<span class="label">Urban</span><span class="muted">Cube, corner on</span></li>
+  </ul>
+</div></section>
+
+<section class="shop-sec"><div class="wrap">
   <div class="shop-bar">
     <div class="tabs" id="sellerTabs"></div>
-    <div style="display:flex;gap:14px;align-items:center"><span class="muted" id="count" style="font-size:14px"></span>
+    <div class="shop-bar-r"><span class="muted" id="count"></span>
       <select id="sort" aria-label="Sort by"><option value="featured">Sort: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="az">Name: A – Z</option></select>
       <button class="cart-btn" id="cartOpen">Cart <b id="cartN">0</b></button></div>
   </div>
-  <div class="shop-layout">
-    <aside class="filters">
-      <div class="grp"><h4 class="label muted">Categories</h4>${CATS.map(c=>`<label><input type="checkbox" data-cat="${c[0]}"> ${c[1]}</label>`).join("")}</div>
-      <div class="grp"><h4 class="label muted">Price Range</h4>${PRICES.map(c=>`<label><input type="checkbox" data-price="${c[0]}"> ${c[1]}</label>`).join("")}</div>
-      <div class="grp"><button class="label blue" id="clearF">Clear All Filters</button></div>
-    </aside>
-    <div><div class="pgrid" id="pgrid"></div><div class="empty" id="noRes" hidden>${sym("academy")}No products match your filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div></div>
-  </div>
-  <div class="split" style="margin-top:110px;padding-top:40px;border-top:1px solid var(--ink)">
+  <div class="cat-row">${CATS.map(c=>`<label class="pill"><input type="checkbox" data-cat="${c[0]}"><span>${c[1]}</span></label>`).join("")}<button class="label blue" id="clearF">Clear</button></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="empty" id="noRes" hidden>${sym("academy")}Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
+
+  <div class="split ed-foot">
     <h2 class="h-xl">Made in Kosovo, <span class="blue">Designed to Last.</span></h2>
     <div><p class="body-l">Shop Design is our curated marketplace for Kosovo-designed objects: a direct economic channel connecting the country's most talented makers with local and international audiences.</p>
-      <p class="muted" style="margin-top:14px">"By Us" products are made and sold directly by Design Kosova Foundation. "By Brands" items are sold by independent creators through our platform, and we take a small fee to sustain the ecosystem.</p>
+      <p class="muted" style="margin-top:14px">"By Us" is made and sold directly by the foundation. "By Brands" is sold by independent makers through our platform, and we take a small fee to keep the ecosystem running.</p>
       <a class="btn solid" style="margin-top:28px" href="/contact">Apply as a Maker ${arrow}</a></div>
   </div>
 </div></section>${others("shop")}`;
-P.product=p=>`<section class="phero"><div class="wrap"><div class="crumbs label"><a href="/shop">← Shop Design</a><span>${CATS.find(c=>c[0]===p.c)?.[1]||p.c}</span></div><div class="product-detail"><div class="fig"><img src="${p.img}" alt="${p.n}"></div><div><p class="label blue">${p.s==="byus"?"By Us":"By Brands"} · ${p.m}</p><h1 class="h-xl">${p.n}</h1><p class="body-l">€${p.p}</p><p class="muted">A design from Kosovo's creative community, curated by Design Kosova Foundation.</p><div class="product-actions"><button class="btn solid" id="productAdd">Add to Cart ${arrow}</button><button class="btn" id="copyProduct">Copy Link</button></div><p class="label muted" id="copyStatus" aria-live="polite"></p></div></div></div></section>${others("shop")}`;
+P.product=p=>`<section class="phero"><div class="wrap"><div class="crumbs label"><a href="/shop">← Shop Design</a><span>${CATS.find(c=>c[0]===p.c)?.[1]||p.c}</span></div><div class="product-detail"><div class="fig"><img src="${p.img}" alt="${p.n}"></div><div><p class="label blue">${p.s==="byus"?"By Us":"By Brands"} · ${p.m}</p><h1 class="h-xl">${p.n}</h1><p class="body-l">€${p.p}</p><p class="muted">${p.d||"A design from Kosovo's creative community, curated by Design Kosova Foundation."}</p><div class="product-actions"><button class="btn solid" id="productAdd">Add to Cart ${arrow}</button><button class="btn" id="copyProduct">Copy Link</button></div><p class="label muted" id="copyStatus" aria-live="polite"></p></div></div></div></section>${others("shop")}`;
 function productInit(p){document.getElementById("productAdd").onclick=()=>addCart(p.i);document.getElementById("copyProduct").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById("copyStatus").textContent="Link copied"}catch{document.getElementById("copyStatus").textContent="Copy this page's URL from your browser"}}}
 function shopInit(){
   const st=document.getElementById("sellerTabs");
-  st.innerHTML=[["all","All Products",32],["byus","By Us",16],["brand","By Brands",16]].map(t=>`<button class="tab${SH.seller===t[0]?" on":""}" data-s="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join("");
+  st.innerHTML=[["all","All",PRODUCTS.length],["byus","By Us",PRODUCTS.filter(p=>p.s==="byus").length],["brand","By Brands",PRODUCTS.filter(p=>p.s==="brand").length]].map(t=>`<button class="tab${SH.seller===t[0]?" on":""}" data-s="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join("");
   st.onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;SH.seller=b.dataset.s;st.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));renderP()};
   const bind=(sel,set,key)=>document.querySelectorAll(sel).forEach(c=>{c.checked=set.has(c.dataset[key]);c.onchange=()=>{c.checked?set.add(c.dataset[key]):set.delete(c.dataset[key]);renderP()}});
   bind("[data-cat]",SH.cats,"cat");bind("[data-price]",SH.prices,"price");
