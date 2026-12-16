@@ -69,9 +69,9 @@ const PRODUCTS=[
  ["Construction Tea Towel","DKF Collective",16,"home","byus","tea-towel","The setting-out drawing behind the mark — the circles, the guide lines, the tick marks — printed in one cobalt ink on undyed organic cotton. The working drawing, not the finished logo."],
  ["Circle Trivet","DKF Collective",18,"home","byus","flower-trivet","The six construction circles that generate the rhombus, cast as a single loop of silicone. Heatproof to 230°C."],
  ["Enamel Mug","DKF Collective",19,"home","byus","enamel-mug","Vitreous enamel on steel with a navy rim, the mark fired straight into the glaze. Takes a drop, keeps the chip."],
- ["Diamond Tote","DKF Collective",20,"carry","byus","diamond-tote","Heavy natural canvas with a woven label at the side seam rather than a print across the front. Big enough for an A2 rolled."],
+ ["Diamond Tote","DKF Collective",20,"carry","byus","diamond-tote","Heavy natural canvas with a woven label at the side seam rather than a print across the front. Big enough for an A2 rolled.","situ-rail"],
  ["Solids Mug","DKF Collective",20,"home","byus","solids-mug","Matte stoneware thrown and glazed in Prishtina, the octahedron drawn around the body in a single unbroken line."],
- ["Dip Mug","DKF Collective",22,"home","byus","dip-mug","Off-white stoneware with a cobalt reactive glaze poured from the rim and left to break where it will. Nothing is printed on it — the glaze is the whole design, and no two break alike."],
+ ["Dip Mug","DKF Collective",22,"home","byus","dip-mug","Off-white stoneware with a cobalt reactive glaze poured from the rim and left to break where it will. Nothing is printed on it — the glaze is the whole design, and no two break alike.","situ-shelf"],
  ["Unfolding the Mark","DKF Press",24,"paper","byus","unfolding-booklet","Forty-eight pages on how one rhombus became a system: the geometry, the nets, and the rule behind each of the six symbols."],
  ["Six Marks Pin Set","DKF Editions",32,"objects","byus","symbol-pin-set","All six initiative symbols in hard enamel on one card — Festival, Talk, Shop, Factory, Academy, Urban. The set is the product; singles are a counter purchase."],
  ["Six Stars","DKF Press",34,"prints","byus","six-stars","Kosovo's flag carries six stars; the foundation runs six initiatives. Each drawn as a solid in its own colour, rising in an arc. A2, risograph."],
@@ -83,15 +83,15 @@ const PRODUCTS=[
  ["Mark Cube","DKF Editions",42,"objects","byus","mark-cube","Six faces, six marks. A weighted twist puzzle that takes the symbol set apart and lets you put it back together."],
  ["Studio Mug","Dhé by Granita",45,"home","byus","studio-mug","Thrown by hand in Prishtina and painted freehand in cobalt underglaze, one mug at a time. The stroke varies, the pigment pools where the brush turned, and the base is left raw. Limited run, no two alike."],
  ["Woven Cushion","DKF Collective",52,"home","byus","cushion","Jacquard-woven wool in off-white and cobalt — the mark built from the weave itself, so the edges step where the threads interlock. Cover only; inner sold separately."],
- ["Gift Set","DKF Collective",55,"home","byus","gift-set","A stoneware bud vase, a turned brass holder and two tapers in a box blind-embossed with the mark. No ink on the box at all — just the impression, catching the light."],
+ ["Gift Set","DKF Collective",55,"home","byus","gift-set","A stoneware bud vase, a turned brass holder and two tapers in a box blind-embossed with the mark. No ink on the box at all — just the impression, catching the light.","pack-box"],
  ["Octahedron Paperweight","DKF Editions",68,"objects","byus","octahedron-paperweight","The mark is a rhombus, and a rhombus is an octahedron seen head-on. Cast solid and lacquered cobalt: the logo returned to three dimensions."],
- ["Six Cups","DKF Collective",89,"home","byus","six-cups","Stacking espresso cups, one per initiative colour, the six stacking into a single column. Sold only as a set — singles are a counter purchase in Prishtina."],
- ["Ridge Edition","DKF Press",140,"prints","byus","riso-edition","Two spot inks, one pass each, on uncoated deckle-edged stock. Where the pink and the cobalt overlap they make a third colour the press never mixed. Edition of fifty, numbered and signed in pencil."],
+ ["Six Cups","DKF Collective",89,"home","byus","six-cups","Stacking espresso cups, one per initiative colour, the six stacking into a single column. Sold only as a set — singles are a counter purchase in Prishtina.","situ-cups"],
+ ["Ridge Edition","DKF Press",140,"prints","byus","riso-edition","Two spot inks, one pass each, on uncoated deckle-edged stock. Where the pink and the cobalt overlap they make a third colour the press never mixed. Edition of fifty, numbered and signed in pencil.","situ-bin"],
  ["Ridge Vessel","Arta Krasniqi",96,"home","brand","ridge-vessel","Hand-thrown stoneware with a ridged body and a glazed rim, made in a studio outside Gjakova."],
  ["Arc Lamp","Luan Galica",185,"home","brand","arc-lamp","A spun brass shade on a slender stem. Warm, direct light for a desk or a side table."],
  ["Lace Throw","Artizana KS",240,"home","brand","lace-throw","Lambswool woven on a Prizren loom, its diamond pattern lifted from traditional Kosovar lace."],
  ["Corner Stool","Drita Veseli",275,"home","brand","corner-stool","Solid beech, painted, with the seat left raw. Stacks, and takes a knock."]
-].map(([n,m,p,c,s,art,d],i)=>({i,n,m,p,c,s,d,slug:n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),img:`/assets/shop/${art}.jpg`}));
+].map(([n,m,p,c,s,art,d,situ],i)=>({i,n,m,p,c,s,d,slug:n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),img:`/assets/shop/${art}.jpg`,img2:situ?`/assets/shop/${situ}.jpg`:null}));
 // local sponsors & supporters (brand book, "Local Sponsors & Supporters")
 const SPONSORS=["Shape & Shade","Fitore Syla","Dhé by Granita","Erëmira","Arti n'Lesh","Trefekta","Lighthouse","Kreativ","Dutch"];
 const CATS=[["objects","Objects"],["prints","Prints"],["paper","Paper"],["home","Home"],["carry","Carry"],["wear","Wear"]];

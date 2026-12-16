@@ -315,6 +315,15 @@ P.shop=()=>`
   <div class="pgrid" id="pgrid"></div>
   <div class="empty" id="noRes" hidden>${sym("academy")}Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
 
+  <div class="pack-band">
+    <div class="pack-head"><p class="label blue">Wrapped</p><h2 class="h-m">The mark is embossed, printed or sealed — never stuck on.</h2></div>
+    <div class="pack-grid">
+      <figure><img src="/assets/shop/pack-bag.jpg" alt="Kraft carrier bag printed with the mark" loading="lazy"><figcaption class="label muted">Recycled kraft, one cobalt pass</figcaption></figure>
+      <figure><img src="/assets/shop/pack-box.jpg" alt="Gift box blind-embossed with the mark" loading="lazy"><figcaption class="label muted">Blind-embossed lid, no ink</figcaption></figure>
+      <figure><img src="/assets/shop/pack-seal.jpg" alt="Parcel closed with a sticker seal" loading="lazy"><figcaption class="label muted">Sealed by hand, never quite straight</figcaption></figure>
+    </div>
+  </div>
+
   <div class="split ed-foot">
     <h2 class="h-xl">Made in Kosovo, <span class="blue">Designed to Last.</span></h2>
     <div><p class="body-l">Shop Design is our curated marketplace for Kosovo-designed objects: a direct economic channel connecting the country's most talented makers with local and international audiences.</p>
@@ -322,7 +331,7 @@ P.shop=()=>`
       <a class="btn solid" style="margin-top:28px" href="/contact">Apply as a Maker ${arrow}</a></div>
   </div>
 </div></section>${others("shop")}`;
-P.product=p=>`<section class="phero"><div class="wrap"><div class="crumbs label"><a href="/shop">← Shop Design</a><span>${CATS.find(c=>c[0]===p.c)?.[1]||p.c}</span></div><div class="product-detail"><div class="fig"><img src="${p.img}" alt="${p.n}"></div><div><p class="label blue">${p.s==="byus"?"By Us":"By Brands"} · ${p.m}</p><h1 class="h-xl">${p.n}</h1><p class="body-l">€${p.p}</p><p class="muted">${p.d||"A design from Kosovo's creative community, curated by Design Kosova Foundation."}</p><div class="product-actions"><button class="btn solid" id="productAdd">Add to Cart ${arrow}</button><button class="btn" id="copyProduct">Copy Link</button></div><p class="label muted" id="copyStatus" aria-live="polite"></p></div></div></div></section>${others("shop")}`;
+P.product=p=>`<section class="phero"><div class="wrap"><div class="crumbs label"><a href="/shop">← Shop Design</a><span>${CATS.find(c=>c[0]===p.c)?.[1]||p.c}</span></div><div class="product-detail"><div class="pfigs"><div class="fig"><img src="${p.img}" alt="${p.n}"></div>${p.img2?`<div class="fig"><img src="${p.img2}" alt="${p.n} in the shop" loading="lazy"></div>`:""}</div><div><p class="label blue">${p.s==="byus"?"By Us":"By Brands"} · ${p.m}</p><h1 class="h-xl">${p.n}</h1><p class="body-l">€${p.p}</p><p class="muted">${p.d||"A design from Kosovo's creative community, curated by Design Kosova Foundation."}</p><div class="product-actions"><button class="btn solid" id="productAdd">Add to Cart ${arrow}</button><button class="btn" id="copyProduct">Copy Link</button></div><p class="label muted" id="copyStatus" aria-live="polite"></p></div></div></div></section>${others("shop")}`;
 function productInit(p){document.getElementById("productAdd").onclick=()=>addCart(p.i);document.getElementById("copyProduct").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById("copyStatus").textContent="Link copied"}catch{document.getElementById("copyStatus").textContent="Copy this page's URL from your browser"}}}
 function shopInit(){
   const st=document.getElementById("sellerTabs");
