@@ -272,7 +272,7 @@ ${getInvolved("Join DKF as a collaborator, sponsor, or partner and help put Koso
 /* shop */
 const SH={seller:"all",cats:new Set(),prices:new Set(),sort:"featured",cart:[]};
 P.shop=()=>`
-<section class="phero"><div class="wrap">
+<section class="phero phero-tight"><div class="wrap">
   <div class="crumbs label"><a href="/projects">← All Projects</a><span>03 / 06</span><span class="blue">Marketplace</span></div>
   <div class="phero-grid"><div>${sym("shop","sym-big")}<h1 class="h-xl">Shop Design</h1></div><p class="body-l">${byK("shop").line}</p></div>
 </div></section>
