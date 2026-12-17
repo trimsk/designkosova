@@ -79,9 +79,19 @@
       <select id="sort" aria-label="Sort by"><option value="featured">Sort: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="az">Name: A – Z</option></select>
       <button class="cart-btn" id="cartOpen">Cart <b id="cartN">0</b></button></div>
   </div>
-  <div class="cat-row"><label class="pill"><input type="checkbox" data-cat="objects"><span>Objects</span></label><label class="pill"><input type="checkbox" data-cat="prints"><span>Prints</span></label><label class="pill"><input type="checkbox" data-cat="paper"><span>Paper</span></label><label class="pill"><input type="checkbox" data-cat="home"><span>Home</span></label><label class="pill"><input type="checkbox" data-cat="carry"><span>Carry</span></label><label class="pill"><input type="checkbox" data-cat="wear"><span>Wear</span></label><button class="label blue" id="clearF">Clear</button></div>
-  <div class="pgrid" id="pgrid"></div>
-  <div class="empty" id="noRes" hidden><svg class="k " style="--acc:#FC789C" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0L100 50 50 100 0 50Z"/></svg>Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
+  <div class="shop-layout">
+    <aside class="shop-rail">
+      <div class="rail-stick">
+        <p class="label muted rail-h">Category</p>
+        <div class="cat-row"><label class="pill"><input type="checkbox" data-cat="objects"><span>Objects</span></label><label class="pill"><input type="checkbox" data-cat="prints"><span>Prints</span></label><label class="pill"><input type="checkbox" data-cat="paper"><span>Paper</span></label><label class="pill"><input type="checkbox" data-cat="home"><span>Home</span></label><label class="pill"><input type="checkbox" data-cat="carry"><span>Carry</span></label><label class="pill"><input type="checkbox" data-cat="wear"><span>Wear</span></label></div>
+        <button class="label blue rail-clear" id="clearF">Clear</button>
+      </div>
+    </aside>
+    <div class="shop-main">
+      <div class="pgrid" id="pgrid"></div>
+      <div class="empty" id="noRes" hidden><svg class="k " style="--acc:#FC789C" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0L100 50 50 100 0 50Z"/></svg>Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
+    </div>
+  </div>
 
   <div class="pack-band">
     <div class="pack-head"><p class="label blue">Wrapped</p><h2 class="h-m">The mark is embossed, printed or sealed — never stuck on.</h2></div>

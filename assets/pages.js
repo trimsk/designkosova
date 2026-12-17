@@ -311,9 +311,19 @@ P.shop=()=>`
       <select id="sort" aria-label="Sort by"><option value="featured">Sort: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="az">Name: A – Z</option></select>
       <button class="cart-btn" id="cartOpen">Cart <b id="cartN">0</b></button></div>
   </div>
-  <div class="cat-row">${CATS.map(c=>`<label class="pill"><input type="checkbox" data-cat="${c[0]}"><span>${c[1]}</span></label>`).join("")}<button class="label blue" id="clearF">Clear</button></div>
-  <div class="pgrid" id="pgrid"></div>
-  <div class="empty" id="noRes" hidden>${sym("academy")}Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
+  <div class="shop-layout">
+    <aside class="shop-rail">
+      <div class="rail-stick">
+        <p class="label muted rail-h">Category</p>
+        <div class="cat-row">${CATS.map(c=>`<label class="pill"><input type="checkbox" data-cat="${c[0]}"><span>${c[1]}</span></label>`).join("")}</div>
+        <button class="label blue rail-clear" id="clearF">Clear</button>
+      </div>
+    </aside>
+    <div class="shop-main">
+      <div class="pgrid" id="pgrid"></div>
+      <div class="empty" id="noRes" hidden>${sym("academy")}Nothing here matches those filters<br><button class="btn" style="margin-top:16px" id="clearF2">Clear Filters</button></div>
+    </div>
+  </div>
 
   <div class="pack-band">
     <div class="pack-head"><p class="label blue">Wrapped</p><h2 class="h-m">The mark is embossed, printed or sealed — never stuck on.</h2></div>
@@ -346,10 +356,23 @@ function shopInit(){
   document.getElementById("pgrid").onclick=e=>{const b=e.target.closest("[data-add]");if(b)addCart(+b.dataset.add)};
   renderP();updCart();
 }
+const FEATURED=new Set(["octahedron-paperweight","ridge-edition","unfolding-the-mark","six-cups","diamond-tote","mark-tee"]);
+function pCard(p,feat){return `<div class="prod${feat?" feat":""}"><div class="fig"><a href="/shop/${p.slug}" aria-label="View ${p.n}"><img src="${feat&&p.img2?p.img2:p.img}" alt="${p.n}" loading="lazy"></a><span class="tag${p.s==="byus"?" by":""}">${p.s==="byus"?"By Us":"Brand"}</span><button class="add" data-add="${p.i}">Add to Cart</button></div><div class="meta"><div><div class="mk">${p.m}</div><a href="/shop/${p.slug}">${p.n}</a></div><div>\u20ac${p.p}</div></div></div>`}
 function renderP(){
   let L=PRODUCTS.filter(p=>(SH.seller==="all"||p.s===SH.seller)&&(!SH.cats.size||SH.cats.has(p.c))&&(!SH.prices.size||[...SH.prices].some(r=>{const[a,b]=r.split("-").map(Number);return p.p>=a&&p.p<b})));
   if(SH.sort==="lo")L.sort((a,b)=>a.p-b.p);if(SH.sort==="hi")L.sort((a,b)=>b.p-a.p);if(SH.sort==="az")L.sort((a,b)=>a.n.localeCompare(b.n));
-  document.getElementById("pgrid").innerHTML=L.map(p=>`<div class="prod"><div class="fig"><a href="/shop/${p.slug}" aria-label="View ${p.n}"><img src="${p.img}" alt="${p.n}" loading="lazy"></a><span class="tag${p.s==="byus"?" by":""}">${p.s==="byus"?"By Us":"Brand"}</span><button class="add" data-add="${p.i}">Add to Cart</button></div><div class="meta"><div><div class="mk">${p.m}</div><a href="/shop/${p.slug}">${p.n}</a></div><div>€${p.p}</div></div></div>`).join("");
+  const grid=document.getElementById("pgrid");
+  const byDept=SH.sort==="featured"&&!SH.cats.size;
+  grid.classList.toggle("by-dept",byDept);
+  if(byDept){
+    grid.innerHTML=CATS.map(([k,label])=>{
+      const items=L.filter(p=>p.c===k);
+      if(!items.length)return "";
+      return `<section class="dept"><header class="dept-h"><h2 class="h-m">${label}</h2><span class="label muted">${items.length} ${items.length===1?"item":"items"}</span></header><div class="dept-grid">${items.map(p=>pCard(p,FEATURED.has(p.slug)&&items.length>2)).join("")}</div></section>`;
+    }).join("");
+  } else {
+    grid.innerHTML=L.map(p=>pCard(p,false)).join("");
+  }
   document.getElementById("count").textContent=L.length+" Items";
   document.getElementById("noRes").hidden=!!L.length;
 }
