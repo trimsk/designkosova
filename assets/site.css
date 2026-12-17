@@ -627,7 +627,7 @@ main section[id]{scroll-margin-top:130px}
 .shop-rail .rail-stick{position:sticky;top:132px}
 .rail-h{margin-bottom:12px}
 .shop-rail .cat-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0}
-.shop-rail .pill span{display:block;text-align:left;width:100%}
+.shop-rail .pill span{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%}
 .rail-clear{margin-top:14px;display:inline-block}
 
 .pgrid.by-dept{display:block;padding-top:0}
@@ -646,7 +646,7 @@ main section[id]{scroll-margin-top:130px}
   .shop-layout{grid-template-columns:1fr;gap:0}
   .shop-rail .rail-stick{position:static}
   .shop-rail .cat-row{flex-direction:row;flex-wrap:wrap;padding:4px 0 0}
-  .shop-rail .pill span{width:auto}
+  .shop-rail .pill span{display:inline-flex;width:auto}
   .rail-h{margin-bottom:8px}
   .rail-clear{margin:10px 0 18px}
 }
@@ -672,4 +672,20 @@ main section[id]{scroll-margin-top:130px}
 }
 @media(max-width:820px){
   .rail-h{line-height:normal;padding-bottom:0;border-bottom:0;margin-bottom:8px}
+}
+
+/* === Featured card takes its own row ===
+   Spanning 2 of 3 columns left a normal card beside it, and a wider card
+   at a different aspect gives a taller image, so the two never lined up.
+   A full-row feature means every row holds cards of one width, so every
+   image in a row shares a top and a bottom. */
+.dept-grid .prod.feat{grid-column:1/-1}
+.dept-grid .prod.feat .fig{aspect-ratio:5/2}
+@media(max-width:1100px){
+  .dept-grid .prod.feat{grid-column:1/-1}
+  .dept-grid .prod.feat .fig{aspect-ratio:2/1}
+}
+@media(max-width:600px){
+  .dept-grid .prod.feat{grid-column:auto}
+  .dept-grid .prod.feat .fig{aspect-ratio:4/5}
 }
