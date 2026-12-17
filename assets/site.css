@@ -655,3 +655,21 @@ main section[id]{scroll-margin-top:130px}
   .dept-grid .prod.feat{grid-column:auto}
   .dept-grid .prod.feat .fig{aspect-ratio:4/5}
 }
+
+/* === Alignment fixes === */
+/* The select had line-height:36px, dropping its text baseline 4.3px below
+   the count, the cart button and the seller tabs. Inherit instead. */
+.shop-bar-r select{line-height:inherit}
+
+/* Give the rail heading the same line box and rule as a department heading,
+   so "Category" and "Objects" share a baseline and their rules line up.
+   Derived from the same clamp as .h-m, so it holds at every width. */
+.rail-h{
+  line-height:calc(clamp(19px,1.5vw,23px) * 1.25);
+  padding-bottom:14px;
+  margin-bottom:clamp(20px,2.4vw,30px);
+  border-bottom:1px solid var(--rule-soft)
+}
+@media(max-width:820px){
+  .rail-h{line-height:normal;padding-bottom:0;border-bottom:0;margin-bottom:8px}
+}
